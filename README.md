@@ -4,7 +4,9 @@ Complete software stack that sits on top of a physical quantum computer.
 
 ```
 ┌─────────────────────────────────────┐
-│  Visualization layer            NEW │  ← Bloch vectors, probability bars, ASCII circuits
+│  Application / Demo layer       NEW │  ← Teleportation, Bell test, Grover stats
+├─────────────────────────────────────┤
+│  Visualization layer                │  ← Bloch vectors, probability bars, ASCII circuits
 ├─────────────────────────────────────┤
 │  Noise & Realism layer              │  ← decoherence, gate & readout errors
 ├─────────────────────────────────────┤
@@ -16,41 +18,45 @@ Complete software stack that sits on top of a physical quantum computer.
 └─────────────────────────────────────┘
 ```
 
-## Layers
+## Quick start – run the full demo
 
-### Digital qubits (core)
-- Pure-Rust `StateVector`
-- Gates: X Y Z H S T Phase CNOT CZ
-- Fluent `Circuit` builder
+```bash
+cargo run --example full_demo
+```
 
-### Algorithms
-- Quantum Teleportation, Deutsch-Jozsa, Grover, GHZ, QFT
+This runs:
+- Bell pair correlation test
+- Quantum teleportation protocol (with classical bits)
+- Grover search success rate (ideal vs realistic noise)
 
-### Noise & Realism
-- Configurable gate / phase / relaxation / readout errors
-- `run_noisy(circuit, model)`
-
-### Visualization (new)
-- `circuit_ascii()` – draw circuits in the terminal
-- `probability_bars()` – histogram of measurement probabilities
-- `print_bloch()` / `bloch_vector()` – single-qubit Bloch components
-- `state_report()` – full visual summary of a quantum state
-
-Zero external dependencies.
-
-## Examples
+## All examples
 
 ```bash
 cargo run --example bell
 cargo run --example algorithms
 cargo run --example noise_demo
 cargo run --example viz_demo
+cargo run --example full_demo
 ```
+
+## Layers summary
+
+| Layer              | What it gives you                          |
+|--------------------|--------------------------------------------|
+| Digital qubits     | StateVector, Gates, Circuit                |
+| Algorithms         | Teleportation, Grover, DJ, GHZ, QFT        |
+| Noise & Realism    | Gate/phase/relaxation/readout errors       |
+| Visualization      | ASCII circuits, Bloch, probability bars    |
+| Application/Demo   | Ready-to-run protocols and statistics      |
+
+Zero external dependencies. Pure Rust.
 
 ## Story
 
 Started as “Build me a Quantum Computer inside a 3D world.”  
-We visualized the physical cryostat, built digital qubits, added algorithms, injected realistic noise, and now made the whole thing visible in the terminal.
+We visualized the physical cryostat, built digital qubits, added algorithms, injected noise, made it visible, and finally turned it into usable applications.
+
+The quantum computer is now operational.
 
 ## License
 
