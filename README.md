@@ -4,46 +4,47 @@ Complete software stack that sits on top of a physical quantum computer.
 
 ```
 ┌─────────────────────────────────────┐
-│  Error Correction layer         NEW │  ← 3-qubit bit-flip code + recovery
+│  Error Correction (stronger)    NEW │  ← bit-flip, phase-flip, Shor 9-qubit, surface sketch
 ├─────────────────────────────────────┤
-│  Application / Demo layer           │  ← Teleportation, Bell test, Grover stats
+│  Application / Demo layer           │
 ├─────────────────────────────────────┤
-│  Visualization layer                │  ← Bloch vectors, probability bars, ASCII circuits
+│  Visualization layer                │
 ├─────────────────────────────────────┤
-│  Noise & Realism layer              │  ← decoherence, gate & readout errors
+│  Noise & Realism layer              │
 ├─────────────────────────────────────┤
-│  Algorithms layer                   │  ← Teleportation, Grover, Deutsch-Jozsa, GHZ, QFT
+│  Algorithms layer                   │
 ├─────────────────────────────────────┤
-│  Digital qubits                     │  ← StateVector, Gates, Circuit
+│  Digital qubits                     │
 ├─────────────────────────────────────┤
-│  Physical hardware (visualized)     │  ← golden dilution refrigerator + chip
+│  Physical hardware                  │
 └─────────────────────────────────────┘
 ```
 
-## Quick demos
+## Error-correction codes now included
+
+| Code                    | Qubits | Protects against          |
+|-------------------------|--------|---------------------------|
+| Bit-flip repetition     | 3      | Single X error            |
+| Phase-flip repetition   | 3      | Single Z error            |
+| Shor code               | 9      | Any single X, Z or Y      |
+| Surface-code sketch     | –      | Conceptual illustration   |
 
 ```bash
-cargo run --example full_demo
 cargo run --example error_correction_demo
 ```
 
-## Layers
+## Full demo
 
-| Layer              | Capability                                    |
-|--------------------|-----------------------------------------------|
-| Digital qubits     | StateVector, Gates, Circuit                   |
-| Algorithms         | Teleportation, Grover, DJ, GHZ, QFT           |
-| Noise & Realism    | Gate / phase / relaxation / readout errors    |
-| Visualization      | ASCII circuits, Bloch, probability bars       |
-| Application/Demo   | Ready-to-run protocols & statistics           |
-| Error Correction   | 3-qubit bit-flip code that fixes single X errors |
+```bash
+cargo run --example full_demo
+```
 
 Zero external dependencies. Pure Rust.
 
 ## Story
 
 Started as “Build me a Quantum Computer inside a 3D world.”  
-We built the physical visualization, the digital qubits, algorithms, noise, visualization, applications, and now error correction — the layer that makes quantum computing reliable.
+We built every layer from the physical cryostat up through digital qubits, algorithms, noise, visualization, applications, and now proper quantum error correction.
 
 ## License
 

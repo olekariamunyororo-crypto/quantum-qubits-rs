@@ -4,19 +4,19 @@
 //!
 //! ```text
 //! ┌─────────────────────────────────────┐
-//! │  Error Correction layer         NEW │  ← 3-qubit bit-flip code + recovery
+//! │  Error Correction (stronger)    NEW │  ← bit-flip, phase-flip, Shor 9-qubit, surface sketch
 //! ├─────────────────────────────────────┤
-//! │  Application / Demo layer           │  ← Teleportation, Bell test, Grover stats
+//! │  Application / Demo layer           │
 //! ├─────────────────────────────────────┤
-//! │  Visualization layer                │  ← Bloch vectors, probability bars, ASCII circuits
+//! │  Visualization layer                │
 //! ├─────────────────────────────────────┤
-//! │  Noise & Realism layer              │  ← decoherence, gate & readout errors
+//! │  Noise & Realism layer              │
 //! ├─────────────────────────────────────┤
-//! │  Algorithms layer                   │  ← Teleportation, Grover, Deutsch-Jozsa…
+//! │  Algorithms layer                   │
 //! ├─────────────────────────────────────┤
-//! │  Digital qubits                     │  ← StateVector, Gates, Circuit
+//! │  Digital qubits                     │
 //! ├─────────────────────────────────────┤
-//! │  Physical hardware (visualized)     │  ← dilution refrigerator + chip
+//! │  Physical hardware                  │
 //! └─────────────────────────────────────┘
 //! ```
 
@@ -42,5 +42,10 @@ pub use algorithms::{
 pub use noise::{NoiseModel, run_noisy, noisy_measure, apply_gate_noise};
 pub use viz::{bloch_vector, print_bloch, probability_bars, circuit_ascii, state_report};
 pub use apps::{teleportation_demo, grover_success_rate, bell_correlation_demo, full_demo};
-pub use error_correction::{encode_bit_flip, bit_flip_correct, bit_flip_demo};
+pub use error_correction::{
+    encode_bit_flip, bit_flip_correct, bit_flip_demo,
+    encode_phase_flip, phase_flip_correct, phase_flip_demo,
+    encode_shor, shor_correct, shor_demo,
+    surface_code_sketch_demo, stronger_codes_demo,
+};
 pub use error::QuantumError;
