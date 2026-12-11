@@ -1,53 +1,61 @@
 # quantum_qubits
 
-**Digital qubits** – the mathematical layer that lives on top of the physical quantum computer.
-
-This crate is the software counterpart to the golden dilution-refrigerator “chandelier” and the fingernail-sized superconducting chip.
+**Digital qubits + Algorithms** – the software stack that runs on top of a physical quantum computer.
 
 ```
-Physical hardware  →  Digital Hilbert space
-(cryostat + chip)     (this crate)
+┌─────────────────────────────────────┐
+│  Algorithms layer                   │  ← teleportation, Grover, Deutsch-Jozsa, GHZ, QFT
+├─────────────────────────────────────┤
+│  Digital qubits                     │  ← StateVector, Gates, Circuit
+├─────────────────────────────────────┤
+│  Physical hardware (visualized)     │  ← dilution refrigerator + superconducting chip
+└─────────────────────────────────────┘
 ```
 
 ## Features
 
-- `StateVector` – full complex amplitude vector for n qubits
-- Common gates: X, Y, Z, H, S, T, Phase, CNOT, CZ
+### Core (Digital qubits)
+- Pure-Rust `StateVector` (complex amplitudes, 2ⁿ dimension)
+- Gates: X, Y, Z, H, S, T, Phase, CNOT, CZ
 - Fluent `Circuit` builder
-- Computational-basis measurement (full or single qubit)
-- Clean Dirac-notation pretty printing
+- Computational-basis measurement
+- Dirac notation pretty-printing
+
+### Algorithms layer
+- Quantum Teleportation circuit
+- Deutsch-Jozsa (constant & balanced oracles)
+- 2-qubit Grover search
+- GHZ states of arbitrary size
+- Simple 2-qubit QFT sketch
+- Helper: `most_probable`
+
+Zero external dependencies.
 
 ## Quick start
 
 ```rust
-use quantum_qubits::{Circuit, Gate, StateVector, Qubit};
+use quantum_qubits::{grover_2qubit, most_probable};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Bell state: (|00⟩ + |11⟩)/√2
-    let circuit = Circuit::new(2)?
-        .h(0)
-        .cnot(0, 1);
-
+    let circuit = grover_2qubit()?;
     let state = circuit.run()?;
-    println!("Bell state: {}", state);
-
-    // Measure
-    let mut s = state;
-    let outcome = s.measure()?;
-    println!("Measured: {:02b}", outcome);
-
+    let (idx, p) = most_probable(&state);
+    println!("Grover found |{:02b}\u{27e9} with p = {:.3}", idx, p);
     Ok(())
 }
 ```
 
-## Building the digital layer
+## Examples
 
-1. **Single qubit** → Bloch sphere (state vector of length 2)
-2. **Entanglement** → multi-qubit state + CNOT / CZ
-3. **Computation** → ordered sequence of gates = circuit
-4. **Readout** → projective measurement that collapses the state
+```bash
+cargo run --example bell
+cargo run --example algorithms
+```
 
-This is exactly the “digital qubits” layer that sits on the physical cryostat hardware.
+## Project story
+
+This crate was built as the digital counterpart to a 3D visualization of a real superconducting quantum computer (the golden “chandelier” cryostat).  
+Physical layer → Digital qubits → Algorithms.
 
 ## License
 
