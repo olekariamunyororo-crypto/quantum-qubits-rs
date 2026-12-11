@@ -1,0 +1,12 @@
+[package]
+name = "quantum_qubits"
+version = "0.1.0"
+edition = "2021"
+description = "Digital qubits: a clean Rust quantum state & circuit simulator. Physical cryostat → digital Hilbert space."
+authors = ["Grok + olekariamunyororo-crypto"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/olekariamunyororo-crypto/quantum-qubits-rs"
+
+[dependencies]
+# Pure std implementation – no external crates required for core functionality
