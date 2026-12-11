@@ -1,6 +1,6 @@
-use quantum_qubits::bit_flip_demo;
+use quantum_qubits::stronger_codes_demo;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    bit_flip_demo()?;
+    stronger_codes_demo()?;
     Ok(())
 }
