@@ -1,61 +1,66 @@
 # quantum_qubits
 
-**Digital qubits + Algorithms** – the software stack that runs on top of a physical quantum computer.
+Complete software stack that sits on top of a physical quantum computer.
 
 ```
 ┌─────────────────────────────────────┐
-│  Algorithms layer                   │  ← teleportation, Grover, Deutsch-Jozsa, GHZ, QFT
+│  Noise & Realism layer              │  ← decoherence, gate & readout errors
+├─────────────────────────────────────┤
+│  Algorithms layer                   │  ← Teleportation, Grover, Deutsch-Jozsa, GHZ, QFT
 ├─────────────────────────────────────┤
 │  Digital qubits                     │  ← StateVector, Gates, Circuit
 ├─────────────────────────────────────┤
-│  Physical hardware (visualized)     │  ← dilution refrigerator + superconducting chip
+│  Physical hardware (visualized)     │  ← golden dilution refrigerator + chip
 └─────────────────────────────────────┘
 ```
 
-## Features
+## Layers
 
-### Core (Digital qubits)
-- Pure-Rust `StateVector` (complex amplitudes, 2ⁿ dimension)
-- Gates: X, Y, Z, H, S, T, Phase, CNOT, CZ
+### 1. Digital qubits (core)
+- Pure-Rust `StateVector`
+- Gates: X Y Z H S T Phase CNOT CZ
 - Fluent `Circuit` builder
-- Computational-basis measurement
-- Dirac notation pretty-printing
+- Measurement
 
-### Algorithms layer
-- Quantum Teleportation circuit
-- Deutsch-Jozsa (constant & balanced oracles)
-- 2-qubit Grover search
-- GHZ states of arbitrary size
-- Simple 2-qubit QFT sketch
-- Helper: `most_probable`
+### 2. Algorithms
+- Quantum Teleportation
+- Deutsch-Jozsa
+- 2-qubit Grover
+- GHZ (any size)
+- Simple QFT
+
+### 3. Noise & Realism (new)
+- `NoiseModel` with configurable:
+  - Gate error rate (bit-flip)
+  - Phase error rate
+  - T1-style relaxation
+  - Readout error
+- `run_noisy(circuit, model)` – apply noise after every gate
+- Presets: `ideal()`, `realistic()`, `noisy()`
 
 Zero external dependencies.
 
-## Quick start
-
-```rust
-use quantum_qubits::{grover_2qubit, most_probable};
-
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let circuit = grover_2qubit()?;
-    let state = circuit.run()?;
-    let (idx, p) = most_probable(&state);
-    println!("Grover found |{:02b}\u{27e9} with p = {:.3}", idx, p);
-    Ok(())
-}
-```
-
-## Examples
+## Quick examples
 
 ```bash
 cargo run --example bell
 cargo run --example algorithms
+cargo run --example noise_demo
 ```
 
-## Project story
+```rust
+use quantum_qubits::{bell_state, run_noisy, NoiseModel, most_probable};
 
-This crate was built as the digital counterpart to a 3D visualization of a real superconducting quantum computer (the golden “chandelier” cryostat).  
-Physical layer → Digital qubits → Algorithms.
+let model = NoiseModel::realistic();
+let state = run_noisy(&bell_state()?, &model)?;
+let (idx, p) = most_probable(&state);
+println!("Noisy Bell most probable: |{:02b}\u{27e9} p={:.3}", idx, p);
+```
+
+## Story
+
+This project started as a crazy idea: “Build me a Quantum Computer inside a 3D world.”  
+We first visualized the physical cryostat, then built the digital qubits, then the algorithms, and now the noise that real hardware actually experiences.
 
 ## License
 

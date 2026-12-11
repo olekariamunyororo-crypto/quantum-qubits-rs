@@ -1,17 +1,25 @@
 //! # quantum_qubits
 //!
-//! Digital qubits + Algorithms layer for a quantum computer.
+//! Full software stack for a quantum computer simulation.
 //!
-//! Stack:
-//! 1. Physical hardware (dilution refrigerator + chip)
-//! 2. Digital qubits (state vectors, gates, circuits)  ← this crate core
-//! 3. Algorithms (teleportation, Grover, Deutsch-Jozsa, GHZ, QFT) ← this module
+//! ```text
+//! ┌─────────────────────────────────────┐
+//! │  Noise & Realism layer              │  ← decoherence, gate & readout errors
+//! ├─────────────────────────────────────┤
+//! │  Algorithms layer                   │  ← Teleportation, Grover, Deutsch-Jozsa…
+//! ├─────────────────────────────────────┤
+//! │  Digital qubits                     │  ← StateVector, Gates, Circuit
+//! ├─────────────────────────────────────┤
+//! │  Physical hardware (visualized)     │  ← dilution refrigerator + chip
+//! └─────────────────────────────────────┘
+//! ```
 
 pub mod complex;
 pub mod state;
 pub mod gates;
 pub mod circuit;
 pub mod algorithms;
+pub mod noise;
 pub mod error;
 
 pub use complex::Complex;
@@ -22,4 +30,5 @@ pub use algorithms::{
     teleportation_circuit, deutsch_jozsa_constant, deutsch_jozsa_balanced,
     grover_2qubit, ghz, qft_2, most_probable,
 };
+pub use noise::{NoiseModel, run_noisy, noisy_measure, apply_gate_noise};
 pub use error::QuantumError;
