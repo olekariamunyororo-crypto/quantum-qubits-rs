@@ -4,7 +4,9 @@
 //!
 //! ```text
 //! ┌─────────────────────────────────────┐
-//! │  Application / Demo layer       NEW │  ← Teleportation, Bell test, Grover stats
+//! │  Error Correction layer         NEW │  ← 3-qubit bit-flip code + recovery
+//! ├─────────────────────────────────────┤
+//! │  Application / Demo layer           │  ← Teleportation, Bell test, Grover stats
 //! ├─────────────────────────────────────┤
 //! │  Visualization layer                │  ← Bloch vectors, probability bars, ASCII circuits
 //! ├─────────────────────────────────────┤
@@ -26,6 +28,7 @@ pub mod algorithms;
 pub mod noise;
 pub mod viz;
 pub mod apps;
+pub mod error_correction;
 pub mod error;
 
 pub use complex::Complex;
@@ -39,4 +42,5 @@ pub use algorithms::{
 pub use noise::{NoiseModel, run_noisy, noisy_measure, apply_gate_noise};
 pub use viz::{bloch_vector, print_bloch, probability_bars, circuit_ascii, state_report};
 pub use apps::{teleportation_demo, grover_success_rate, bell_correlation_demo, full_demo};
+pub use error_correction::{encode_bit_flip, bit_flip_correct, bit_flip_demo};
 pub use error::QuantumError;
