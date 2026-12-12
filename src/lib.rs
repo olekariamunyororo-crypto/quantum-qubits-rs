@@ -4,7 +4,9 @@
 //!
 //! ```text
 //! ┌─────────────────────────────────────┐
-//! │  Error Correction (stronger)    NEW │  ← bit-flip, phase-flip, Shor 9-qubit, surface sketch
+//! │  Stabilizer + Surface Code      NEW │  ← Pauli algebra, d=3 surface-code decoder
+//! ├─────────────────────────────────────┤
+//! │  Error Correction (Shor etc.)       │
 //! ├─────────────────────────────────────┤
 //! │  Application / Demo layer           │
 //! ├─────────────────────────────────────┤
@@ -29,6 +31,7 @@ pub mod noise;
 pub mod viz;
 pub mod apps;
 pub mod error_correction;
+pub mod stabilizer;
 pub mod error;
 
 pub use complex::Complex;
@@ -47,5 +50,8 @@ pub use error_correction::{
     encode_phase_flip, phase_flip_correct, phase_flip_demo,
     encode_shor, shor_correct, shor_demo,
     surface_code_sketch_demo, stronger_codes_demo,
+};
+pub use stabilizer::{
+    Pauli, PauliString, StabilizerCode, surface_code_d3, surface_d3_decode, stabilizer_demo,
 };
 pub use error::QuantumError;

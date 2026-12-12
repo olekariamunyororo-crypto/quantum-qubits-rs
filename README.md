@@ -4,7 +4,9 @@ Complete software stack that sits on top of a physical quantum computer.
 
 ```
 ┌─────────────────────────────────────┐
-│  Error Correction (stronger)    NEW │  ← bit-flip, phase-flip, Shor 9-qubit, surface sketch
+│  Stabilizer + Surface Code      NEW │  ← Pauli algebra, d=3 surface-code decoder
+├─────────────────────────────────────┤
+│  Error Correction (Shor etc.)       │
 ├─────────────────────────────────────┤
 │  Application / Demo layer           │
 ├─────────────────────────────────────┤
@@ -20,22 +22,18 @@ Complete software stack that sits on top of a physical quantum computer.
 └─────────────────────────────────────┘
 ```
 
-## Error-correction codes now included
+## Error correction & stabilizers
 
-| Code                    | Qubits | Protects against          |
-|-------------------------|--------|---------------------------|
-| Bit-flip repetition     | 3      | Single X error            |
-| Phase-flip repetition   | 3      | Single Z error            |
-| Shor code               | 9      | Any single X, Z or Y      |
-| Surface-code sketch     | –      | Conceptual illustration   |
+| Feature                         | Description                              |
+|---------------------------------|------------------------------------------|
+| Bit-flip / Phase-flip codes     | 3-qubit repetition                       |
+| Shor 9-qubit code               | Corrects any single X, Z or Y            |
+| Stabilizer formalism            | Pauli operators, anticommutation, syndromes |
+| Distance-3 surface-code sketch  | 3×3 lattice + lookup-table decoder       |
 
 ```bash
+cargo run --example stabilizer_demo
 cargo run --example error_correction_demo
-```
-
-## Full demo
-
-```bash
 cargo run --example full_demo
 ```
 
@@ -44,7 +42,7 @@ Zero external dependencies. Pure Rust.
 ## Story
 
 Started as “Build me a Quantum Computer inside a 3D world.”  
-We built every layer from the physical cryostat up through digital qubits, algorithms, noise, visualization, applications, and now proper quantum error correction.
+We built every layer from the physical cryostat through digital qubits, algorithms, noise, visualization, applications, classical error-correcting codes, and now the full stabilizer formalism with a minimal surface-code decoder.
 
 ## License
 
